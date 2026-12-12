@@ -8,11 +8,8 @@ export const attachCorrelationMiddleware = (
   next: NextFunction,
 ) => {
   const correlationId = generateRandomId();
-  //   res.locals.correlationId = correlationId;
 
   asyncLocalStorage.run({ correlationId }, () => {
     next();
   });
-
-  next();
 };
