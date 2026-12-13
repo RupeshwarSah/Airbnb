@@ -1,107 +1,74 @@
-# Express + TypeScript Starter
+# HotelServices
 
-A minimal, reusable backend starter template built with **Node.js, Express.js, and TypeScript**.
-
-Use this template to quickly start a new backend project without configuring Express and TypeScript from scratch every time.
+Hotel management service for the Airbnb backend project.
 
 ## Tech Stack
 
-- **Node.js** – JavaScript runtime
-- **Express.js** – Web framework
-- **TypeScript** – Type-safe JavaScript
-- **tsx** – Run TypeScript directly with automatic restarting during development
-- **dotenv** – Load environment variables
-
-## Prerequisites
-
-Make sure you have installed:
-
 - Node.js
-- npm
-- Git
+- Express.js
+- TypeScript
+- MySQL
+- Sequelize
+- Zod
+- Winston
+
+## Features
+
+- Hotel registration
+- Database migrations
+- Request validation
+- Centralized error handling
+- Request logging using correlation IDs
+- Database operations using Sequelize
+
+## Project Structure
+
+```text
+src/
+├── config/
+├── controllers/
+├── db/
+│   ├── migrations/
+│   └── models/
+├── dtos/
+├── middlewares/
+├── repositories/
+├── routes/
+├── services/
+├── utils/
+├── validators/
+└── server.ts
+```
+
+## API Endpoints
+
+| Method | Endpoint             | Description       |
+| ------ | -------------------- | ----------------- |
+| POST   | `/api/v1/hotels`     | Create a hotel    |
+| GET    | `/api/v1/hotels/:id` | Get a hotel by ID |
 
 ## Getting Started
 
-### 1. Clone the repository
+Install dependencies:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/express-typescript-starter.git
-cd express-typescript-starter
+npm ci
 ```
 
-### 2. Install dependencies
+Create a `.env` file with the required server and database configuration.
+
+Create the MySQL database and run the migrations:
 
 ```bash
-npm install
+npx sequelize-cli db:migrate
 ```
 
-### 3. Configure environment variables
-
-Create a `.env` file in the project root.
-
-```env
-PORT=3000
-```
-
-If the repository contains `.env.example`, you can copy it to `.env` and modify the values.
-
-### 4. Start the development server
+Start the server:
 
 ```bash
-npm run dev
+npx tsx src/server.ts
 ```
 
-The server should be available at:
+## Status
 
-```text
-http://localhost:3000
-```
-
-### 5. Build and run
-
-Compile TypeScript:
-
-```bash
-npm run build
-```
-
-Run the compiled JavaScript:
-
-```bash
-npm start
-```
-
-## Available Scripts
-
-| Command            | Description                                               |
-| ------------------ | --------------------------------------------------------- |
-| `npm run dev`      | Start development server with auto-restart using tsx      |
-| `npm run build`    | Compile TypeScript using tsc                              |
-| `npm start`        | Run compiled JavaScript                                   |
-| `npx tsc --noEmit` | Check for TypeScript errors without generating JavaScript |
-
-## Example HTTP Request
-
-Once the server is running, test an existing endpoint using curl:
-
-```bash
-curl -i http://localhost:3000/
-```
-
-Update the URL if your server uses a different route or port.
-
-## Environment Variables
-
-Keep secrets and local configuration in a `.env` file.
-
-Never commit your `.env` file to GitHub. Instead, commit a `.env.example` file containing placeholder values.
-
-## Using This Starter
-
-You can use this repository as the foundation for your next Node.js backend project.
-
-1. Click **Use this template** on GitHub, or clone the repository.
-2. Create your new project.
-3. Update the project name in `package.json`.
-4. Add your routes, controllers, services, and database configuration as needed.
-5. Start building.
+Currently in development. Working on hotel CRUD operations before moving to other services.
