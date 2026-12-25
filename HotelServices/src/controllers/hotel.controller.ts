@@ -1,17 +1,20 @@
 import type { Request, Response } from "express";
 import {
   createHotelService,
+  deleteHotelByIdService,
+  getAllHotelsService,
   getHotelByIdService,
+  updateHotelService,
 } from "../services/hotel.service.js";
 import { createHotelDTO } from "../dtos/hotel.dto.js";
-import { success } from "zod";
 import { BadRequestError } from "../utils/errors/app.error.js";
+import { StatusCodes } from "http-status-codes";
 
 export const createHotelHandler = async (req: Request, res: Response) => {
   const hotelData: createHotelDTO = req.body;
   const hotel = await createHotelService(hotelData);
 
-  res.status(201).json({
+  res.status(StatusCodes.CREATED).json({
     message: "Hotel Created Successfully",
     data: hotel,
     success: true,
@@ -25,8 +28,44 @@ export const getHotelByIdHandler = async (req: Request, res: Response) => {
     throw new BadRequestError("Invalid hotel ID");
   }
   const hotel = await getHotelByIdService(id);
-  res.status(201).json({
+  res.status(StatusCodes.OK).json({
+    message: "Hotel found successfully",
     data: hotel,
+    success: true,
+  });
+};
+
+export const getAllHotelHandler = async (req: Request, res: Response) => {
+  const hotels = await getAllHotelsService();
+  res.status(StatusCodes.OK).json({
+    message: "Hotels found successfully",
+    data: hotels,
+    success: true,
+  });
+};
+
+export const deleteHotelByIdHandler = async (req: Request, res: Response) => {
+  const id = Number(req.params.id);
+
+  if (!Number.isInteger(id) || id <= 0) {
+    throw new BadRequestError("Invalid hotel ID");
+  }
+
+  await deleteHotelByIdService(id);
+
+  res.status(StatusCodes.OK).json({
+    message: "Hotel deleted successfully",
+    success: true,
+  });
+};
+
+export const updateHotelHandler = async (req: Request, res: Response) => {
+  const id = Number(req.params.id);
+  const updateDate = req.body;
+  const updatedHotel = await updateHotelService(id, updateDate);
+  res.status(StatusCodes.OK).json({
+    message: "Hotel data updated successfully",
+    data: updatedHotel,
     success: true,
   });
 };
