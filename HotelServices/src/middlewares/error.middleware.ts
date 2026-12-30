@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response } from "express";
+import { AppError } from "../utils/errors/app.error.js";
 
 export const genericErrorHandler = (
   err: any,
@@ -7,7 +8,8 @@ export const genericErrorHandler = (
   next: NextFunction,
 ) => {
   console.log(err);
-  res.status(500).json({
+  const statusCode = err instanceof AppError ? err.statusCode : 500;
+  res.status(statusCode).json({
     success: "false",
     error: `${err.message} ${err.name}`,
   });

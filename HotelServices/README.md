@@ -42,10 +42,23 @@ src/
 
 ## API Endpoints
 
-| Method | Endpoint             | Description       |
-| ------ | -------------------- | ----------------- |
-| POST   | `/api/v1/hotels`     | Create a hotel    |
-| GET    | `/api/v1/hotels/:id` | Get a hotel by ID |
+| Method | Endpoint             | Description              |
+| ------ | -------------------- | ------------------------ |
+| POST   | `/api/v1/hotels`     | Create a hotel           |
+| GET    | `/api/v1/hotels`     | List active hotels       |
+| GET    | `/api/v1/hotels/:id` | Get an active hotel      |
+| PATCH  | `/api/v1/hotels/:id` | Update an active hotel   |
+| DELETE | `/api/v1/hotels/:id` | Soft-delete a hotel      |
+
+### Soft deletion (tombstones)
+
+New hotels start with `deleted_at` set to `NULL`. DELETE sets it to the current
+time in one conditional update and keeps the row in MySQL. POST and PATCH
+ignore client-supplied `deletedAt` and `deleted_at` fields.
+
+The hotel list excludes deleted rows. GET by ID, PATCH, and DELETE return
+`404` for missing or deleted hotels. Repeating DELETE preserves the original
+timestamp. Invalid hotel IDs return `400`.
 
 ## Getting Started
 

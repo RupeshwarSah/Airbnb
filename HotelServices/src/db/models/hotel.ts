@@ -20,6 +20,7 @@ export class Hotel extends Model<
   declare updatedAt: CreationOptional<Date>;
   declare rating: CreationOptional<number | null>;
   declare ratingCount: CreationOptional<number>;
+  declare deletedAt: CreationOptional<Date | null>;
 }
 Hotel.init(
   {
@@ -58,6 +59,11 @@ Hotel.init(
       type: DataTypes.INTEGER.UNSIGNED,
       allowNull: false,
       defaultValue: 0,
+    },
+    deletedAt: {
+      type: DataTypes.DATE,
+      allowNull: true,
+      defaultValue: null,
     },
   },
   {

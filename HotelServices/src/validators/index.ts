@@ -8,7 +8,7 @@ export const validateRequestBody = (schema: z.ZodType): RequestHandler => {
       logger.info("Validating request body", {
         correlationId: res.locals.correlationId,
       });
-      await schema.parseAsync(req.body);
+      req.body = await schema.parseAsync(req.body);
       logger.info("Request body is valid");
 
       next();

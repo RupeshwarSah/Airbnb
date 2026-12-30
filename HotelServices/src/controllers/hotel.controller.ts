@@ -1,9 +1,10 @@
 import type { Request, Response } from "express";
 import {
   createHotelService,
-  deleteHotelByIdService,
+  // deleteHotelByIdService,
   getAllHotelsService,
   getHotelByIdService,
+  softDeleteHotelByIdService,
   updateHotelService,
 } from "../services/hotel.service.js";
 import { createHotelDTO } from "../dtos/hotel.dto.js";
@@ -21,12 +22,17 @@ export const createHotelHandler = async (req: Request, res: Response) => {
   });
 };
 
-export const getHotelByIdHandler = async (req: Request, res: Response) => {
+const getHotelId = (req: Request) => {
   const id = Number(req.params.id);
 
   if (!Number.isInteger(id) || id <= 0) {
     throw new BadRequestError("Invalid hotel ID");
   }
+  return id;
+};
+
+export const getHotelByIdHandler = async (req: Request, res: Response) => {
+  const id = getHotelId(req);
   const hotel = await getHotelByIdService(id);
   res.status(StatusCodes.OK).json({
     message: "Hotel found successfully",
@@ -44,14 +50,24 @@ export const getAllHotelHandler = async (req: Request, res: Response) => {
   });
 };
 
-export const deleteHotelByIdHandler = async (req: Request, res: Response) => {
-  const id = Number(req.params.id);
+// export const deleteHotelByIdHandler = async (req: Request, res: Response) => {
+//   const id = Number(req.params.id);
+//
+//   if (!Number.isInteger(id) || id <= 0) {
+//     throw new BadRequestError("Invalid hotel ID");
+//   }
+//
+//   await deleteHotelByIdService(id);
+//
+//   res.status(StatusCodes.OK).json({
+//     message: "Hotel deleted successfully",
+//     success: true,
+//   });
+// };
 
-  if (!Number.isInteger(id) || id <= 0) {
-    throw new BadRequestError("Invalid hotel ID");
-  }
-
-  await deleteHotelByIdService(id);
+export const softDeleteHotelByIdHandler = async (req: Request, res: Response) => {
+  const id = getHotelId(req);
+  await softDeleteHotelByIdService(id);
 
   res.status(StatusCodes.OK).json({
     message: "Hotel deleted successfully",
@@ -60,9 +76,8 @@ export const deleteHotelByIdHandler = async (req: Request, res: Response) => {
 };
 
 export const updateHotelHandler = async (req: Request, res: Response) => {
-  const id = Number(req.params.id);
-  const updateDate = req.body;
-  const updatedHotel = await updateHotelService(id, updateDate);
+  const id = getHotelId(req);
+  const updatedHotel = await updateHotelService(id, req.body);
   res.status(StatusCodes.OK).json({
     message: "Hotel data updated successfully",
     data: updatedHotel,

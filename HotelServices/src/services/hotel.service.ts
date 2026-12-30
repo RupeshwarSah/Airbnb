@@ -1,9 +1,10 @@
 import { createHotelDTO, updateHotelDTO } from "../dtos/hotel.dto.js";
 import {
   createHotel,
-  deleteHotelById,
+  // deleteHotelById,
   getAllHotels,
   getHotelById,
+  softDeleteHotel,
   updateHotel,
 } from "../repositories/hotel.repository.js";
 import { NotFoundError } from "../utils/errors/app.error.js";
@@ -30,18 +31,29 @@ export const getAllHotelsService = async () => {
   return hotels;
 };
 
-export const deleteHotelByIdService = async (id: number) => {
-  const deletedHotel = await deleteHotelById(id);
-  if (deletedHotel === 0) {
+export const softDeleteHotelByIdService = async (id: number) => {
+  const affectedRows = await softDeleteHotel(id);
+  if (affectedRows === 0) {
     throw new NotFoundError(`Hotel with id ${id} not found`);
   }
-  return deletedHotel;
+  return affectedRows;
 };
+
+// export const deleteHotelByIdService = async (id: number) => {
+//   const deletedHotel = await deleteHotelById(id);
+//   if (deletedHotel === 0) {
+//     throw new NotFoundError(`Hotel with id ${id} not found`);
+//   }
+//   return deletedHotel;
+// };
 
 export const updateHotelService = async (
   id: number,
   updateData: updateHotelDTO,
 ) => {
   const updatedHotel = await updateHotel(id, updateData);
+  if (!updatedHotel) {
+    throw new NotFoundError(`Hotel with id ${id} not found`);
+  }
   return updatedHotel;
 };
